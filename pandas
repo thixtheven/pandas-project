@@ -1,0 +1,19 @@
+import pandas as pd
+
+df=pd.read_csv(r"c:\Users\hikil\Downloads\100 Sales Records.csv") #загружаем таблицу
+
+print(df.head())# показываем первые строки таблицы
+
+df["revenue"] = df["price"] * df["quantity"]# создаем новый столбец выручки
+print(df)# выводим обновленную таблицу
+
+total_revenue = df["revenue"].sum()# считаем всю выручку
+print("Общая выручка:", total_revenue)# выводим результат
+
+product_sales = df.groupby("product")["revenue"].sum()# группируем данные по продуктам
+
+print(product_sales)# показываем выручку по каждому товару
+
+best_product = product_sales.idxmax()# находим самый прибыльный товар
+
+print("Лучший товар:", best_product)# выводим название товара
